@@ -361,7 +361,7 @@ export function HowItCoolsOverlay() {
         {PRINCIPLES.map((item) => (
           <div
             key={item.id}
-            className="page-drop-card bg-[#ECEAE2] border-[1.5px] border-[#1D1D1B]/15 hover:border-[#4A6B53] transition-colors duration-200 flex flex-col justify-between overflow-hidden min-h-[520px] lg:h-[75vh] max-h-[820px]"
+            className="page-drop-card bg-[#ECEAE2] border-[1.5px] border-[#1D1D1B]/15 hover:border-[#4A6B53] transition-colors duration-[340ms] [transition-timing-function:cubic-bezier(0.45,0,0.25,1)] flex flex-col justify-between overflow-hidden min-h-[520px] lg:h-[75vh] max-h-[820px]"
           >
             {/* Centered Isometric Architectural Drawing */}
             <div className="flex-1 w-full flex items-center justify-center p-6">
