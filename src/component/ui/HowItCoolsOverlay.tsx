@@ -184,14 +184,12 @@ export function HowItCoolsOverlay() {
   const howItCoolsOpen = useUIStore((s) => s.howItCoolsOpen);
   const setHowItCoolsOpen = useUIStore((s) => s.setHowItCoolsOpen);
   const [mounted, setMounted] = useState(false);
-  const [scrollbarW, setScrollbarW] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const closingRef = useRef(false);
 
   useEffect(() => {
     if (howItCoolsOpen) {
       closingRef.current = false;
-      setScrollbarW(Math.max(0, window.innerWidth - document.documentElement.clientWidth));
       setMounted(true);
     }
   }, [howItCoolsOpen]);
@@ -313,14 +311,11 @@ export function HowItCoolsOverlay() {
       {/* Stone backdrop (#E6E4DC) starting opacity-0 to prevent any 1-frame flash */}
       <div className="page-drop-backdrop opacity-0 absolute inset-0 bg-[#E6E4DC]" />
 
-      {/* Shrunken Hero replica at bottom center matching exact clientWidth (zero 15px/1px jump) */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        style={{ paddingRight: scrollbarW }}
-      >
+      {/* Shrunken Hero replica at bottom center matching exact fixed inset-0 width (zero 15px right jump) */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div
           onClick={handleClose}
-          className="page-drop-hero-mini pointer-events-auto relative w-full h-full bg-offwhite ring-1 ring-charcoal/15 hover:ring-[#4A6B53] transition-[box-shadow] duration-200 overflow-hidden flex flex-col justify-between cursor-pointer origin-center"
+          className="page-drop-hero-mini pointer-events-auto relative w-full h-full bg-offwhite overflow-hidden flex flex-col justify-between cursor-pointer origin-center"
         >
           {/* Mini Navbar matching Navbar.tsx 1:1 */}
           <div className="w-full px-5 md:px-10 lg:px-14 h-16 border-b border-hairline flex items-center justify-between bg-offwhite/90">
@@ -342,12 +337,6 @@ export function HowItCoolsOverlay() {
               unoptimized
               sizes="100vw"
               className="object-cover object-left-bottom"
-            />
-            <img
-              src="/svg/hero-stabilo.svg"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-left-bottom mix-blend-multiply pointer-events-none"
             />
             <div className="relative z-20 w-full flex justify-end px-5 md:px-10 lg:px-0 pt-6 lg:pt-0">
               <div className="w-full lg:w-[645px] bg-offwhite lg:border-l lg:border-b border-hairline lg:px-14 lg:py-12 py-6">

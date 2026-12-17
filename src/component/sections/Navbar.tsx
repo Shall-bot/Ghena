@@ -32,7 +32,7 @@ export function Navbar() {
         ],
         {
           duration: ANIMATION.duration.gridDrawMs,
-          delay: 80,
+          delay: 60,
           easing: ANIMATION.ease.monolithGridDraw,
           fill: "forwards",
         }
@@ -44,7 +44,7 @@ export function Navbar() {
         [{ transform: "translateY(130%)" }, { transform: "translateY(0)" }],
         {
           duration: ANIMATION.duration.wordRevealMs,
-          delay: 100 + idx * ANIMATION.stagger.wordMs,
+          delay: 80 + idx * ANIMATION.stagger.wordMs,
           easing: ANIMATION.ease.monolithWordReveal,
           fill: "forwards",
         }

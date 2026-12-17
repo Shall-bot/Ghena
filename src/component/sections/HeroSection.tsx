@@ -26,7 +26,6 @@ export function HeroSection() {
     const ruleBottom = el.querySelector<HTMLElement>(".hero-rule-bottom");
     const panelFill = el.querySelector<HTMLElement>(".hero-panel-wipe");
     const sketch = el.querySelector<HTMLElement>(".hero-sketch-reveal");
-    const stabilo = el.querySelector<HTMLElement>(".hero-stabilo-reveal");
     const headlineWords = el.querySelectorAll<HTMLElement>(".hero-h-word");
     const subWords = el.querySelectorAll<HTMLElement>(".hero-sub-word");
     const ctaWrap = el.querySelector<HTMLElement>(".hero-cta-reveal");
@@ -36,7 +35,6 @@ export function HeroSection() {
       if (ruleBottom) ruleBottom.style.transform = "scaleX(1)";
       if (panelFill) panelFill.style.clipPath = "inset(0 0 0 0)";
       if (sketch) sketch.style.clipPath = "inset(0 0 0 0)";
-      if (stabilo) stabilo.style.clipPath = "inset(0 0 0 0)";
       headlineWords.forEach((w) => (w.style.transform = "translateY(0)"));
       subWords.forEach((w) => (w.style.transform = "translateY(0)"));
       if (ctaWrap) {
@@ -46,7 +44,7 @@ export function HeroSection() {
       return;
     }
 
-    // 1. Grid hairlines draw-in synchronized with text & sketch (never alone on blank canvas)
+    // 1. Grid hairlines draw-in synchronized with text & sketch
     if (ruleLeft) {
       ruleLeft.animate(
         [
@@ -55,7 +53,7 @@ export function HeroSection() {
         ],
         {
           duration: ANIMATION.duration.gridDrawMs,
-          delay: 120,
+          delay: 90,
           easing: ANIMATION.ease.monolithGridDraw,
           fill: "forwards",
         }
@@ -69,7 +67,7 @@ export function HeroSection() {
         ],
         {
           duration: ANIMATION.duration.gridDrawMs,
-          delay: 160,
+          delay: 120,
           easing: ANIMATION.ease.monolithGridDraw,
           fill: "forwards",
         }
@@ -80,14 +78,14 @@ export function HeroSection() {
         [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
         {
           duration: ANIMATION.duration.gridDrawMs,
-          delay: 100,
+          delay: 80,
           easing: ANIMATION.ease.monolithGridDraw,
           fill: "forwards",
         }
       );
     }
 
-    // 2. Architectural ground-up fixed reveal from bottom (950ms balanced ease-in-out)
+    // 2. Architectural ground-up fixed reveal from bottom (sketch + green stabilo together, 1050ms)
     if (sketch) {
       sketch.animate(
         [
@@ -95,26 +93,15 @@ export function HeroSection() {
           { clipPath: "inset(0% 0% 0% 0%)" },
         ],
         {
-          duration: 950,
+          duration: 1050,
           delay: 0,
           easing: ANIMATION.ease.monolithGridDraw,
           fill: "forwards",
         }
       );
     }
-    if (stabilo) {
-      stabilo.animate(
-        [{ clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)" }],
-        {
-          duration: 1050,
-          delay: 250,
-          easing: ANIMATION.ease.monolithGridDraw,
-          fill: "forwards",
-        }
-      );
-    }
 
-    // 3. Calm, unhurried Monolith masked word-by-word reveal (~2.3s settle)
+    // 3. Monolith masked word-by-word reveal (~1.85s settle)
     let wordCounter = 0;
     headlineWords.forEach((word) => {
       const lineIdx = Number(word.dataset.line ?? 0);
@@ -123,20 +110,20 @@ export function HeroSection() {
         [{ transform: "translateY(130%)" }, { transform: "translateY(0)" }],
         {
           duration: ANIMATION.duration.wordRevealMs,
-          delay: 140 + lineIdx * ANIMATION.stagger.lineMs + wordIdx * ANIMATION.stagger.wordMs,
+          delay: 110 + lineIdx * ANIMATION.stagger.lineMs + wordIdx * ANIMATION.stagger.wordMs,
           easing: ANIMATION.ease.monolithWordReveal,
           fill: "forwards",
         }
       );
     });
 
-    const copyBaseDelay = 140 + (HEADLINE_LINES.length - 1) * ANIMATION.stagger.lineMs + 240;
+    const copyBaseDelay = 110 + (HEADLINE_LINES.length - 1) * ANIMATION.stagger.lineMs + 190;
     subWords.forEach((word, idx) => {
       word.animate(
         [{ transform: "translateY(130%)" }, { transform: "translateY(0)" }],
         {
           duration: ANIMATION.duration.wordRevealMs,
-          delay: copyBaseDelay + idx * 20,
+          delay: copyBaseDelay + idx * 16,
           easing: ANIMATION.ease.monolithWordReveal,
           fill: "forwards",
         }
@@ -150,8 +137,8 @@ export function HeroSection() {
           { opacity: 1, transform: "translateY(0)" },
         ],
         {
-          duration: 1100,
-          delay: copyBaseDelay + 340,
+          duration: 900,
+          delay: copyBaseDelay + 260,
           easing: ANIMATION.ease.monolithWordReveal,
           fill: "forwards",
         }
@@ -240,7 +227,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Edge-to-Edge Architectural Sketch + Green Stabilo Scribbles (Figma 2154:1726) */}
+      {/* Edge-to-Edge Architectural Sketch revealed from bottom (Figma 2154:1726) */}
       <div className="relative lg:absolute lg:inset-0 w-full pointer-events-none">
         <div className="relative w-full h-[52vh] sm:h-[62vh] lg:h-full">
           <div
@@ -257,13 +244,6 @@ export function HeroSection() {
               className="object-cover object-left-bottom"
             />
           </div>
-          <img
-            src="/svg/hero-stabilo.svg"
-            alt=""
-            aria-hidden="true"
-            className="hero-stabilo-reveal absolute inset-0 w-full h-full object-cover object-left-bottom mix-blend-multiply pointer-events-none"
-            style={{ clipPath: "inset(0% 100% 0% 0%)" }}
-          />
         </div>
       </div>
     </section>
