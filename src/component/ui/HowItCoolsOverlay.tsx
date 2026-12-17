@@ -6,6 +6,13 @@ import { gsap } from "@/lib/gsap";
 import { HERO_CONTENT, NAV_ITEMS } from "@/constant/content";
 import { useUIStore } from "@/store/useUIStore";
 
+const HEADLINE_LINES = [
+  ["Brutalist", "concrete", "&", "flora,"],
+  ["shaped", "for", "passive", "climate."],
+] as const;
+
+const SUBTITLE_WORDS = HERO_CONTENT.subtitle.split(" ");
+
 interface PrincipleCard {
   id: string;
   bgClass: string;
@@ -345,12 +352,28 @@ export function HowItCoolsOverlay() {
             <div className="relative z-20 w-full flex justify-end px-5 md:px-10 lg:px-0 pt-6 lg:pt-0">
               <div className="w-full lg:w-[645px] bg-offwhite lg:border-l lg:border-b border-hairline lg:px-14 lg:py-12 py-6">
                 <p className="font-serif text-[clamp(2.2rem,3.4vw,3.15rem)] leading-[1.15] tracking-[0.01em] text-charcoal">
-                  Brutalist concrete &amp; flora,
-                  <br />
-                  shaped for passive climate.
+                  {HEADLINE_LINES.map((line, lIdx) => (
+                    <span key={lIdx} className="block">
+                      {line.map((word, wIdx) => (
+                        <span
+                          key={`${lIdx}-${wIdx}`}
+                          className="inline-block overflow-hidden align-bottom mr-[0.24em] last:mr-0 pb-[0.06em]"
+                        >
+                          <span className="inline-block">{word}</span>
+                        </span>
+                      ))}
+                    </span>
+                  ))}
                 </p>
                 <p className="mt-5 text-[15px] leading-[1.7] text-muted max-w-[520px]">
-                  {HERO_CONTENT.subtitle}
+                  {SUBTITLE_WORDS.map((word, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
+                    >
+                      <span className="inline-block">{word}</span>
+                    </span>
+                  ))}
                 </p>
                 <span className="mt-6 inline-flex items-center justify-center bg-white text-[#1D1D1B] px-6 py-3 text-sm font-medium tracking-[0.005em] border border-[#1D1D1B]/25">
                   {HERO_CONTENT.howItCoolsBtn}
